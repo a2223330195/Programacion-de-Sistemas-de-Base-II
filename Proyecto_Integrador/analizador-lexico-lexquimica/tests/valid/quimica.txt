@@ -1,0 +1,3 @@
+sustancia_A = tri oxido de di hierro;
+resultado = mono oxido de carbono;
+compuesto_tres = hepta oxido de di cloro;

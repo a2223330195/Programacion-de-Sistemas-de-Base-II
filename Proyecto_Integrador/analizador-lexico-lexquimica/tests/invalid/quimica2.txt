@@ -1,0 +1,4 @@
+123error = hepta oxido de di cloro;
+sustancia_B = tri oxido de hierro;
+compuesto_falla = mono oxido de carbono $
+@quimica = oxido de sodio;
