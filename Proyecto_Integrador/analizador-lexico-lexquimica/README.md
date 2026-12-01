@@ -51,7 +51,7 @@ print("Fórmula:", formula(muestra), "| Gramos:", gramos);
 * Runtime de ANTLR4 para Python (`antlr4-python3-runtime`)
 
 ```bash
-pip install antlr4-python3-runtime
+pip install -r requirements.txt  # antlr4-python3-runtime==4.13.2
 ```
 
 ### Solo si se modifica `grammar/Quimica.g4` (regenerar el parser)
@@ -59,7 +59,7 @@ pip install antlr4-python3-runtime
 Los archivos generados (`src/Quimica*.py`) ya se incluyen en el repositorio. Solo si se edita la gramática se requiere tener instalada la herramienta CLI de ANTLR 4.13.2 (y Java JDK):
 
 ```bash
-antlr4 -Dlanguage=Python3 -encoding utf-8 -visitor grammar/Quimica.g4 -o src/
+antlr4 -Dlanguage=Python3 -encoding utf-8 -visitor -Xexact-output-dir grammar/Quimica.g4 -o src/
 ```
 
 ### Ejecutar un Programa
@@ -75,13 +75,13 @@ python src/main.py tests/valid/quimica.txt --tokens --ast
 python src/main.py tests/valid/laboratorio_completo.txt -o tests/outputs/salida_demo.txt
 ```
 
-### Ejecutar la Suite Automatizada de Pruebas (16 casos)
+### Ejecutar la Suite Automatizada de Pruebas (17 casos)
 
 ```bash
 python tests/test_runner.py
 ```
 
-El script `tests/test_runner.py` ejecuta los 16 archivos (6 pruebas válidas, 3 ejemplos educativos y 7 casos inválidos), verifica automáticamente el código de salida (`0` o `1`) y, en los casos con error, la etiqueta de fase esperada (`[LEXER]`, `[PARSER]`, `[SEMANTIC]` o `[RUNTIME]`), exportando cada reporte en `tests/outputs/`. La exactitud de los valores numéricos y fórmulas impresas se verifica directamente sobre dichos reportes.
+El script `tests/test_runner.py` ejecuta los 17 archivos (6 pruebas válidas, 3 ejemplos educativos y 8 casos inválidos), verifica automáticamente el código de salida (`0` o `1`) y, en los casos con error, la etiqueta de fase esperada (`[LEXER]`, `[PARSER]`, `[SEMANTIC]` o `[RUNTIME]`), exportando cada reporte en `tests/outputs/`. La exactitud de los valores numéricos y fórmulas impresas se verifica directamente sobre dichos reportes.
 
 ## Estructura del Proyecto
 
@@ -89,6 +89,7 @@ El script `tests/test_runner.py` ejecuta los 16 archivos (6 pruebas válidas, 3 
 analizador-lexico-lexquimica/
 ├── README.md
 ├── LICENSE
+├── requirements.txt                      # Dependencia fijada (antlr4-python3-runtime==4.13.2)
 ├── .gitignore
 ├── grammar/
 │   └── Quimica.g4                        # Especificación formal ANTLR4 (Lexer + Parser)
@@ -103,9 +104,9 @@ analizador-lexico-lexquimica/
 │   ├── utils.py                          # Catálogo químico, validación IUPAC y masa molar
 │   └── Quimica*.py                       # Clases generadas por ANTLR 4.13.2
 ├── tests/
-│   ├── test_runner.py                    # Ejecutor automatizado (16/16 pruebas)
+│   ├── test_runner.py                    # Ejecutor automatizado (17/17 pruebas)
 │   ├── valid/                            # 6 programas válidos de complejidad creciente
-│   ├── invalid/                          # 7 programas con errores por fase (léxico a runtime)
+│   ├── invalid/                          # 8 programas con errores por fase (léxico a runtime)
 │   └── outputs/                          # Archivos .txt de salida generados por el traductor
 ├── examples/                             # 3 programas educativos demostrativos
 └── docs/

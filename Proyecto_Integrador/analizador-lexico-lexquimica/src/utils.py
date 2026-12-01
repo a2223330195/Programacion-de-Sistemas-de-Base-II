@@ -1,5 +1,6 @@
 """Utilidades de dominio químico para LexQuimica (nomenclatura IUPAC, fórmulas y masa molar)."""
 from dataclasses import dataclass
+from math import gcd
 from typing import Dict, List, Optional, Tuple
 
 
@@ -61,6 +62,16 @@ ELEMENTOS_QUIMICOS: Dict[str, dict] = {
         "prefijos_hidroxido": set(),
         "prefijos_hidruro": {"mono"},
     },
+}
+
+VALENCIAS_ELEMENTOS: Dict[str, Dict[str, Tuple[int, ...]]] = {
+    "hierro": {"oxido": (2, 3), "hidroxido": (2, 3), "hidruro": (2, 3)},
+    "sodio": {"oxido": (1,), "hidroxido": (1,), "hidruro": (1,)},
+    "calcio": {"oxido": (2,), "hidroxido": (2,), "hidruro": (2,)},
+    "magnesio": {"oxido": (2,), "hidroxido": (2,), "hidruro": (2,)},
+    "aluminio": {"oxido": (3,), "hidroxido": (3,), "hidruro": (3,)},
+    "carbono": {"oxido": (2, 4), "hidroxido": (), "hidruro": (4,)},
+    "cloro": {"oxido": (1, 3, 5, 7), "hidroxido": (), "hidruro": (1,)},
 }
 
 PREFIJOS_NUMERICOS: Dict[Optional[str], int] = {
@@ -131,6 +142,37 @@ def validar_compuesto_quimico(
         errores.append(
             f"Subíndice de elemento inválido '{pref_elem}' para '{elem}' en nomenclatura binaria."
         )
+
+    # Regla 4: Validación combinada de proporciones según valencias IUPAC (solo si reglas 1-3 pasaron)
+    if not errores:
+        n_func = PREFIJOS_NUMERICOS.get(prefijo_funcion.lower() if prefijo_funcion else None, 1)
+        n_elem = PREFIJOS_NUMERICOS.get(prefijo_elemento.lower() if prefijo_elemento else None, 1)
+        valencias = VALENCIAS_ELEMENTOS.get(elem, {}).get(func_norm, ())
+        pares_validos = set()
+        formulas_validas: List[str] = []
+        simbolo = info["simbolo"]
+        for v in valencias:
+            if func_norm == "oxido":
+                g = gcd(2, v)
+                a, b = 2 // g, v // g
+                pf = f"O{b if b > 1 else ''}"
+            elif func_norm == "hidroxido":
+                a, b = 1, v
+                pf = f"(OH){b}" if b > 1 else "OH"
+            else:  # hidruro
+                a, b = 1, v
+                pf = f"H{b if b > 1 else ''}"
+            pares_validos.add((a, b))
+            pe = f"{simbolo}{a if a > 1 else ''}"
+            formulas_validas.append(f"{pe}{pf}")
+        if valencias and (n_elem, n_func) not in pares_validos:
+            p1 = f"{prefijo_funcion} " if prefijo_funcion else ""
+            p2 = f"{prefijo_elemento} " if prefijo_elemento else ""
+            nombre = f"{p1}{funcion} de {p2}{elemento}"
+            errores.append(
+                f"Proporción incorrecta: '{nombre}' no corresponde a ninguna valencia de "
+                f"'{elem}' (fórmulas válidas: {', '.join(formulas_validas)})."
+            )
 
     return errores
 

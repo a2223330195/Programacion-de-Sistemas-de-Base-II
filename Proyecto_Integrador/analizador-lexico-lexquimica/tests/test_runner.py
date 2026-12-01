@@ -29,6 +29,7 @@ CASOS = [
     ("tests/invalid/quimica2.txt", 1, "[LEXER]"),
     ("tests/invalid/quimica3.txt", 1, "[LEXER]"),
     ("tests/invalid/errores_sintacticos.txt", 1, "[PARSER]"),
+    ("tests/invalid/errores_palabras_clave.txt", 1, "[PARSER]"),
     ("tests/invalid/errores_semanticos.txt", 1, "[SEMANTIC]"),
     ("tests/invalid/errores_tipos.txt", 1, "[SEMANTIC]"),
     ("tests/invalid/errores_quimicos.txt", 1, "[SEMANTIC]"),

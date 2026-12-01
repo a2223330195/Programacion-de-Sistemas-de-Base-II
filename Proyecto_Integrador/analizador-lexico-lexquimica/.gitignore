@@ -18,3 +18,5 @@ src/.antlr/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+*.docx
+~$*

@@ -85,7 +85,14 @@ class Interpreter:
             raise LexQuimicaRuntimeError(
                 node.line, node.column, f"Nodo AST no soportado: {type(node).__name__}"
             )
-        return method(node, env)
+        try:
+            return method(node, env)
+        except (LexQuimicaRuntimeError, _ReturnSignal):
+            raise
+        except (TypeError, ValueError, AttributeError) as exc:
+            raise LexQuimicaRuntimeError(
+                node.line, node.column, f"Error de ejecución: {exc}"
+            )
 
     def visit_Block(self, node: Block, env: RuntimeEnv) -> Any:
         local_env = RuntimeEnv(parent=env)
@@ -227,6 +234,12 @@ class Interpreter:
             if func.body:
                 for stmt in func.body.statements:
                     self._eval(stmt, func_env)
+            if func.return_type is not None:
+                raise LexQuimicaRuntimeError(
+                    node.line,
+                    node.column,
+                    f"La función '{node.name}' terminó sin ejecutar 'return' (esperaba '{func.return_type}').",
+                )
             return None
         except _ReturnSignal as ret:
             if func.return_type == "float" and isinstance(ret.value, int) and not isinstance(ret.value, bool):

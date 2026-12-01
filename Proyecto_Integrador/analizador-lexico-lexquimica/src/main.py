@@ -4,6 +4,9 @@ import os
 import sys
 from typing import List, Tuple
 
+# Evitar RecursionError de Python antes de alcanzar Interpreter.MAX_CALL_DEPTH (500)
+sys.setrecursionlimit(10000)
+
 # Garantizar importaciones limpias al ejecutar desde la raíz o desde src/
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
@@ -87,6 +90,13 @@ def run_pipeline(
         output_lines = interpreter.execute(ast_root)
     except LexQuimicaRuntimeError as rerr:
         reporter.report("RUNTIME", rerr.line, rerr.column, rerr.message)
+        lines.append("Error en tiempo de ejecución:")
+        for err in reporter.get_errors("RUNTIME"):
+            lines.append(f"  -> {err}")
+        lines.append("\nCódigo de salida: 1")
+        return 1, "\n".join(lines)
+    except RecursionError:
+        reporter.report("RUNTIME", 0, 0, "Desbordamiento de pila.")
         lines.append("Error en tiempo de ejecución:")
         for err in reporter.get_errors("RUNTIME"):
             lines.append(f"  -> {err}")

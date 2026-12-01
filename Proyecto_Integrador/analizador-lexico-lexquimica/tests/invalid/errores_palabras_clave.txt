@@ -1,0 +1,5 @@
+// Prueba invalida: palabras clave mal ubicadas
+else {
+    int x = 1;
+}
+while = 3;
