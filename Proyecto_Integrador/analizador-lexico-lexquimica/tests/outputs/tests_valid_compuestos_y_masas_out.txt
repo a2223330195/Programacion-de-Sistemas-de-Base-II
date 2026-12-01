@@ -1,0 +1,28 @@
+Archivo fuente: tests/valid/compuestos_y_masas.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 129
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+AST construido con éxito. Raíz: Program (8 declaraciones).
+
+=== FASE 3: ANÁLISIS SEMÁNTICO Y TABLA DE SÍMBOLOS ===
+Tabla de Símbolos:
+  [Ámbito 0: global | Nivel 0]
+    - oxido_ferrico [VARIABLE] type: compuesto, scope: 0, offset: 0
+    - anhidrido_carb [VARIABLE] type: compuesto, scope: 0, offset: 32
+    - hidroxido_al [VARIABLE] type: compuesto, scope: 0, offset: 64
+    - metano [VARIABLE] type: compuesto, scope: 0, offset: 96
+Verificación de tipos: OK
+Verificación de alcances (scopes): OK
+Verificación semántica química: OK
+
+=== FASE 4: INTERPRETACIÓN Y EJECUCIÓN ===
+Salida del programa:
+  Compuesto 1: Fe2O3 Masa: 159.69 Metal: true
+  Compuesto 2: CO2 Masa: 44.01 Metal: false
+  Compuesto 3: Al(OH)3 Masa: 78.00 Metal: true
+  Compuesto 4: CH4 Masa: 16.04 Elemento: carbono
+
+Código de salida: 0

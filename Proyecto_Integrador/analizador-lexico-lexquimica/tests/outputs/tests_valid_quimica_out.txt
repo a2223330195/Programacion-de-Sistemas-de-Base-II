@@ -1,0 +1,27 @@
+Archivo fuente: tests/valid/quimica.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 23
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+AST construido con éxito. Raíz: Program (3 declaraciones).
+
+=== FASE 3: ANÁLISIS SEMÁNTICO Y TABLA DE SÍMBOLOS ===
+Tabla de Símbolos:
+  [Ámbito 0: global | Nivel 0]
+    - sustancia_A [VARIABLE] type: compuesto, scope: 0, offset: 0
+    - resultado [VARIABLE] type: compuesto, scope: 0, offset: 32
+    - compuesto_tres [VARIABLE] type: compuesto, scope: 0, offset: 64
+Verificación de tipos: OK
+Verificación de alcances (scopes): OK
+Verificación semántica química: OK
+
+=== FASE 4: INTERPRETACIÓN Y EJECUCIÓN ===
+Salida del programa:
+  (Sin sentencias print; estado final de memoria global:)
+  sustancia_A = Fe2O3 (tri oxido de di hierro, 159.69 g/mol)
+  resultado = CO (mono oxido de carbono, 28.01 g/mol)
+  compuesto_tres = Cl2O7 (hepta oxido de di cloro, 182.89 g/mol)
+
+Código de salida: 0

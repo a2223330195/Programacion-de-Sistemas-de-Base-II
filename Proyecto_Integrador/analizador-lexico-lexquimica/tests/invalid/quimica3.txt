@@ -1,3 +1,3 @@
 99hierro = oxido de sodio;
-sustancia_C = heptaoxido de dicloro;
-compuesto = trioxido de dihierro #
+sustancia_C = hepta oxido de di cloro;
+compuesto_err = tri oxido de di hierro #

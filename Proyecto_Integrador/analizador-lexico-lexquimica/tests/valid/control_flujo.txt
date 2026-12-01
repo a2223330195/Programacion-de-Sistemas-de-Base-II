@@ -1,0 +1,18 @@
+// Prueba valida: control de flujo anidado (while + if/else)
+int contador = 1;
+int suma_pares_sim = 0;
+
+while contador <= 6 {
+    if contador == 2 or contador == 4 or contador == 6 {
+        print("Paso par:", contador);
+        suma_pares_sim = suma_pares_sim + contador;
+    } else {
+        if contador == 5 and not (suma_pares_sim == 0) {
+            print("Paso cinco (acumulado positivo):", suma_pares_sim);
+        } else {
+            print("Paso impar:", contador);
+        }
+    }
+    contador = contador + 1;
+}
+print("Suma final:", suma_pares_sim);

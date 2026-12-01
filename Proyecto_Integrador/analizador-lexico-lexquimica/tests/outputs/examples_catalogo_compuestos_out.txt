@@ -1,0 +1,29 @@
+Archivo fuente: examples/catalogo_compuestos.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 66
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+AST construido con éxito. Raíz: Program (9 declaraciones).
+
+=== FASE 3: ANÁLISIS SEMÁNTICO Y TABLA DE SÍMBOLOS ===
+Tabla de Símbolos:
+  [Ámbito 0: global | Nivel 0]
+    - fe2o3 [VARIABLE] type: compuesto, scope: 0, offset: 0
+    - naoh [VARIABLE] type: compuesto, scope: 0, offset: 32
+    - mgoh2 [VARIABLE] type: compuesto, scope: 0, offset: 64
+    - ch4 [VARIABLE] type: compuesto, scope: 0, offset: 96
+Verificación de tipos: OK
+Verificación de alcances (scopes): OK
+Verificación semántica química: OK
+
+=== FASE 4: INTERPRETACIÓN Y EJECUCIÓN ===
+Salida del programa:
+  === CATALOGO DE COMPUESTOS LEXQUIMICA ===
+  1. Fe2O3 (tri oxido de di hierro, 159.69 g/mol)
+  2. NaOH (mono hidroxido de sodio, 40.00 g/mol)
+  3. Mg(OH)2 (di hidroxido de magnesio, 58.32 g/mol)
+  4. CH4 (tetra hidruro de carbono, 16.04 g/mol)
+
+Código de salida: 0

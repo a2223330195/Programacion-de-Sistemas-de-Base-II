@@ -1,0 +1,6 @@
+func suma(int a, int b {
+    return a + b;
+}
+
+int x = 10
+print(x);

@@ -1,0 +1,13 @@
+string texto = "acido";
+int resultado = texto + 5;
+
+compuesto gas = mono oxido de carbono;
+int mal = gas + 10;
+
+func calcular_indice(int n) : int {
+    return "invalido";
+}
+
+if 42 {
+    print("condicion invalida");
+}

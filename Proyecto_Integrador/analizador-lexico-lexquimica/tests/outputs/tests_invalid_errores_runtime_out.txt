@@ -1,0 +1,24 @@
+Archivo fuente: tests/invalid/errores_runtime.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 22
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+AST construido con éxito. Raíz: Program (4 declaraciones).
+
+=== FASE 3: ANÁLISIS SEMÁNTICO Y TABLA DE SÍMBOLOS ===
+Tabla de Símbolos:
+  [Ámbito 0: global | Nivel 0]
+    - numerador [VARIABLE] type: int, scope: 0, offset: 0
+    - divisor [VARIABLE] type: int, scope: 0, offset: 4
+    - resultado [VARIABLE] type: float, scope: 0, offset: 8
+Verificación de tipos: OK
+Verificación de alcances (scopes): OK
+Verificación semántica química: OK
+
+=== FASE 4: INTERPRETACIÓN Y EJECUCIÓN ===
+Error en tiempo de ejecución:
+  -> [RUNTIME] Línea 3, Columna 29: División por cero en tiempo de ejecución.
+
+Código de salida: 1

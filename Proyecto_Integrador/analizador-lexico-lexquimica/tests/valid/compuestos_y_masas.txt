@@ -1,0 +1,10 @@
+// Prueba valida: nomenclatura quimica, tildes UTF-8 y funciones integradas
+compuesto oxido_ferrico = tri óxido de di hierro;
+compuesto anhidrido_carb = di oxido de carbono;
+compuesto hidroxido_al = tri hidróxido de aluminio;
+compuesto metano = tetra hidruro de carbono;
+
+print("Compuesto 1:", formula(oxido_ferrico), "Masa:", masa_molar(oxido_ferrico), "Metal:", es_metal(oxido_ferrico));
+print("Compuesto 2:", formula(anhidrido_carb), "Masa:", masa_molar(anhidrido_carb), "Metal:", es_metal(anhidrido_carb));
+print("Compuesto 3:", formula(hidroxido_al), "Masa:", masa_molar(hidroxido_al), "Metal:", es_metal(hidroxido_al));
+print("Compuesto 4:", formula(metano), "Masa:", masa_molar(metano), "Elemento:", elemento_de(metano));

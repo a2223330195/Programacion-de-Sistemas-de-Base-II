@@ -1,0 +1,11 @@
+// Ejemplo 1: Catalogo de compuestos inorganicos (oxidos, hidroxidos e hidruros)
+compuesto fe2o3 = tri oxido de di hierro;
+compuesto naoh = mono hidroxido de sodio;
+compuesto mgoh2 = di hidroxido de magnesio;
+compuesto ch4 = tetra hidruro de carbono;
+
+print("=== CATALOGO DE COMPUESTOS LEXQUIMICA ===");
+print("1.", fe2o3);
+print("2.", naoh);
+print("3.", mgoh2);
+print("4.", ch4);

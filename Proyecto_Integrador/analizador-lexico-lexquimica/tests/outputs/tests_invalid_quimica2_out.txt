@@ -1,0 +1,10 @@
+Archivo fuente: tests/invalid/quimica2.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 26
+Errores léxicos detectados: 3
+  -> [LEXER] Línea 1, Columna 1: Identificador inválido '123error'
+  -> [LEXER] Línea 3, Columna 41: Símbolo desconocido '$'
+  -> [LEXER] Línea 4, Columna 1: Símbolo desconocido '@'
+
+Compilación detenida en fase léxica.

@@ -1,0 +1,4 @@
+int numerador = 100;
+int divisor = 0;
+float resultado = numerador / divisor;
+print(resultado);

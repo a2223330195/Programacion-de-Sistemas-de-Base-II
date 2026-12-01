@@ -1,0 +1,4 @@
+compuesto c1 = hidroxido de cloro;
+compuesto c2 = hepta oxido de sodio;
+compuesto c3 = penta oxido de calcio;
+compuesto c4 = mono oxido de tetra hierro;

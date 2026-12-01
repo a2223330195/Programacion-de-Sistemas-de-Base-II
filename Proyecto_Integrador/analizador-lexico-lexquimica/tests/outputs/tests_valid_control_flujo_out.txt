@@ -1,0 +1,29 @@
+Archivo fuente: tests/valid/control_flujo.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 89
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+AST construido con éxito. Raíz: Program (4 declaraciones).
+
+=== FASE 3: ANÁLISIS SEMÁNTICO Y TABLA DE SÍMBOLOS ===
+Tabla de Símbolos:
+  [Ámbito 0: global | Nivel 0]
+    - contador [VARIABLE] type: int, scope: 0, offset: 0
+    - suma_pares_sim [VARIABLE] type: int, scope: 0, offset: 4
+Verificación de tipos: OK
+Verificación de alcances (scopes): OK
+Verificación semántica química: OK
+
+=== FASE 4: INTERPRETACIÓN Y EJECUCIÓN ===
+Salida del programa:
+  Paso impar: 1
+  Paso par: 2
+  Paso impar: 3
+  Paso par: 4
+  Paso cinco (acumulado positivo): 6
+  Paso par: 6
+  Suma final: 12
+
+Código de salida: 0

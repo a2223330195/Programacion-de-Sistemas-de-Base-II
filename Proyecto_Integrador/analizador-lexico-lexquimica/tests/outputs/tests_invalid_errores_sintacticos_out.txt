@@ -1,0 +1,12 @@
+Archivo fuente: tests/invalid/errores_sintacticos.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 24
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+Errores sintácticos detectados: 2
+  -> [PARSER] Línea 1, Columna 24: Cerca de '{': missing ')' at '{'
+  -> [PARSER] Línea 6, Columna 1: Cerca de 'print': missing ';' at 'print'
+
+Compilación detenida en fase sintáctica.

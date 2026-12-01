@@ -1,0 +1,18 @@
+Archivo fuente: tests/invalid/errores_semanticos.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 56
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+AST construido con éxito. Raíz: Program (7 declaraciones).
+
+=== FASE 3: ANÁLISIS SEMÁNTICO Y TABLA DE SÍMBOLOS ===
+Errores semánticos detectados: 5
+  -> [SEMANTIC] Línea 1, Columna 9: Variable 'y' no declarada en el ámbito actual.
+  -> [SEMANTIC] Línea 7, Columna 9: La función 'multiplicar' espera 2 argumento(s), pero se recibieron 1.
+  -> [SEMANTIC] Línea 8, Columna 1: No se puede asignar un valor a la función 'multiplicar'.
+  -> [SEMANTIC] Línea 9, Columna 1: Redeclaración de la variable 'a' en el mismo ámbito.
+  -> [SEMANTIC] Línea 14, Columna 7: Variable 'secreta' no declarada en el ámbito actual.
+
+Compilación detenida en fase semántica.

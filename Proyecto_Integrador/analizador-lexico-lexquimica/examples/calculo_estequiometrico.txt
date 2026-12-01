@@ -1,0 +1,16 @@
+// Ejemplo 2: Calculo estequiometrico y conversion de moles a gramos
+func gramos_necesarios(compuesto c, float moles) : float {
+    return masa_molar(c) * moles;
+}
+
+func moles_desde_gramos(compuesto c, float gramos) : float {
+    return gramos / masa_molar(c);
+}
+
+compuesto cal = mono oxido de calcio;
+float g = gramos_necesarios(cal, 2.5);
+float m = moles_desde_gramos(cal, 112.154);
+
+print("Compuesto:", formula(cal), "Masa molar:", masa_molar(cal));
+print("2.5 moles equivalen a (g):", g);
+print("112.154 g equivalen a (moles):", m);

@@ -1,0 +1,14 @@
+int a = y + 5;
+
+func multiplicar(int m, int n) : int {
+    return m * n;
+}
+
+int r = multiplicar(10);
+multiplicar = 20;
+int a = 99;
+
+if true {
+    int secreta = 42;
+}
+print(secreta);

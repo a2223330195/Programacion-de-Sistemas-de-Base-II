@@ -1,0 +1,34 @@
+Archivo fuente: tests/valid/alcances_y_tipos.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 82
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+AST construido con éxito. Raíz: Program (9 declaraciones).
+
+=== FASE 3: ANÁLISIS SEMÁNTICO Y TABLA DE SÍMBOLOS ===
+Tabla de Símbolos:
+  [Ámbito 0: global | Nivel 0]
+    - escalar [FUNCTION] params: (x: float), return: float
+    - valor [VARIABLE] type: int, scope: 0, offset: 0
+    - factor [VARIABLE] type: float, scope: 0, offset: 4
+    - prefijo [VARIABLE] type: string, scope: 0, offset: 12
+    - total [VARIABLE] type: float, scope: 0, offset: 60
+    - etiqueta [VARIABLE] type: string, scope: 0, offset: 68
+  [Ámbito 1: func escalar | Nivel 1]
+    - x [PARAM] type: float, scope: 1, offset: 28
+    - local_res [VARIABLE] type: float, scope: 1, offset: 36
+  [Ámbito 2: bloque@L11 | Nivel 1]
+    - valor [VARIABLE] type: string, scope: 1, offset: 44
+Verificación de tipos: OK
+Verificación de alcances (scopes): OK
+Verificación semántica química: OK
+
+=== FASE 4: INTERPRETACIÓN Y EJECUCIÓN ===
+Salida del programa:
+  Dentro del bloque if, valor = ocultamiento_local
+  Fuera del bloque if, valor = 10
+  Resultado final: 20.0
+
+Código de salida: 0

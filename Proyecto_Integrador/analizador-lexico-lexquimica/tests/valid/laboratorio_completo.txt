@@ -1,0 +1,32 @@
+// Prueba valida compleja: simulacion estequiometrica de laboratorio en LexQuimica
+float limite_gramos = 500.0;
+
+func calcular_gramos(compuesto c, float moles) : float {
+    float mm = masa_molar(c);
+    return mm * moles;
+}
+
+func clasificar_muestra(compuesto c, float moles) : string {
+    float masa = calcular_gramos(c, moles);
+    if masa > limite_gramos {
+        return "LOTE_GRANDE";
+    } else {
+        return "LOTE_ESTANDAR";
+    }
+}
+
+compuesto muestra_fe = tri oxido de di hierro;
+compuesto muestra_ca = di hidroxido de calcio;
+compuesto muestra_cl = hepta oxido de di cloro;
+
+int lote = 1;
+while lote <= 3 {
+    float moles = a_float(lote) * 1.5;
+    float gramos_fe = calcular_gramos(muestra_fe, moles);
+    string cat = clasificar_muestra(muestra_fe, moles);
+    print("Lote", lote, "->", formula(muestra_fe), "| moles:", moles, "| gramos:", gramos_fe, "|", cat);
+    lote = lote + 1;
+}
+
+print("Muestra Ca:", formula(muestra_ca), "Masa molar:", masa_molar(muestra_ca));
+print("Muestra Cl:", formula(muestra_cl), "Es metal:", es_metal(muestra_cl));

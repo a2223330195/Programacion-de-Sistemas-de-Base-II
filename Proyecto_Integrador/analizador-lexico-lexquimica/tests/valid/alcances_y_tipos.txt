@@ -1,0 +1,19 @@
+// Prueba valida: alcances (scopes), shadowing, promocion de tipos y cadenas
+int valor = 10;
+float factor = 2;
+string prefijo = "Resultado";
+
+func escalar(float x) : float {
+    float local_res = x * factor;
+    return local_res;
+}
+
+if valor > 5 {
+    string valor = "ocultamiento_local";
+    print("Dentro del bloque if, valor =", valor);
+}
+
+print("Fuera del bloque if, valor =", valor);
+float total = escalar(valor);
+string etiqueta = prefijo + " final:";
+print(etiqueta, total);

@@ -1,0 +1,21 @@
+// Prueba valida: funciones con parametros, retorno y recursion
+func factorial(int n) : int {
+    if n <= 1 {
+        return 1;
+    } else {
+        return n * factorial(n - 1);
+    }
+}
+
+func fibonacci(int n) : int {
+    if n <= 1 {
+        return n;
+    } else {
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+}
+
+int f5 = factorial(5);
+int fib6 = fibonacci(6);
+print("factorial(5) =", f5);
+print("fibonacci(6) =", fib6);

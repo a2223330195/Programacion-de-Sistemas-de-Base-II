@@ -1,0 +1,34 @@
+Archivo fuente: examples/calculo_estequiometrico.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 101
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+AST construido con éxito. Raíz: Program (8 declaraciones).
+
+=== FASE 3: ANÁLISIS SEMÁNTICO Y TABLA DE SÍMBOLOS ===
+Tabla de Símbolos:
+  [Ámbito 0: global | Nivel 0]
+    - gramos_necesarios [FUNCTION] params: (c: compuesto, moles: float), return: float
+    - moles_desde_gramos [FUNCTION] params: (c: compuesto, gramos: float), return: float
+    - cal [VARIABLE] type: compuesto, scope: 0, offset: 80
+    - g [VARIABLE] type: float, scope: 0, offset: 112
+    - m [VARIABLE] type: float, scope: 0, offset: 120
+  [Ámbito 1: func gramos_necesarios | Nivel 1]
+    - c [PARAM] type: compuesto, scope: 1, offset: 0
+    - moles [PARAM] type: float, scope: 1, offset: 32
+  [Ámbito 2: func moles_desde_gramos | Nivel 1]
+    - c [PARAM] type: compuesto, scope: 1, offset: 40
+    - gramos [PARAM] type: float, scope: 1, offset: 72
+Verificación de tipos: OK
+Verificación de alcances (scopes): OK
+Verificación semántica química: OK
+
+=== FASE 4: INTERPRETACIÓN Y EJECUCIÓN ===
+Salida del programa:
+  Compuesto: CaO Masa molar: 56.08
+  2.5 moles equivalen a (g): 140.19
+  112.154 g equivalen a (moles): 2.0
+
+Código de salida: 0

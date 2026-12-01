@@ -1,0 +1,17 @@
+Archivo fuente: tests/invalid/errores_tipos.txt
+================================================================
+=== FASE 1: ANÁLISIS LÉXICO ===
+Total de tokens válidos: 49
+Estado: OK (sin errores léxicos).
+
+=== FASE 2: ANÁLISIS SINTÁCTICO Y AST ===
+AST construido con éxito. Raíz: Program (6 declaraciones).
+
+=== FASE 3: ANÁLISIS SEMÁNTICO Y TABLA DE SÍMBOLOS ===
+Errores semánticos detectados: 4
+  -> [SEMANTIC] Línea 2, Columna 23: Error de tipo: operación '+' no permitida entre 'string' y 'int'.
+  -> [SEMANTIC] Línea 5, Columna 15: Error de tipo: operación '+' no permitida entre 'compuesto' y 'int'.
+  -> [SEMANTIC] Línea 8, Columna 5: Error de tipo en 'return': la función 'calcular_indice' espera 'int', pero se retornó 'string'.
+  -> [SEMANTIC] Línea 11, Columna 1: La condición de 'if' debe ser de tipo 'bool', se recibió 'int'.
+
+Compilación detenida en fase semántica.

@@ -1,0 +1,22 @@
+// Ejemplo 3: Clasificador de reactivos y serie iterativa de diluciones
+func analizar_reactivo(compuesto c) : string {
+    if es_metal(c) {
+        return formula(c) + " -> Compuesto metalico (" + funcion_de(c) + ")";
+    } else {
+        return formula(c) + " -> Compuesto no metalico (" + funcion_de(c) + ")";
+    }
+}
+
+compuesto r1 = tri hidroxido de aluminio;
+compuesto r2 = di oxido de carbono;
+
+print(analizar_reactivo(r1));
+print(analizar_reactivo(r2));
+
+float concentracion = 100.0;
+int paso = 1;
+while concentracion > 15.0 {
+    print("Dilucion", paso, "-> concentracion:", concentracion);
+    concentracion = concentracion / 2.0;
+    paso = paso + 1;
+}
